@@ -1,0 +1,15 @@
+@startuml
+!theme plain
+title Banking System - Context Diagram
+
+actor "Клиент" as User
+rectangle "Banking System" as System
+
+User --> System : Регистрация, вход,\nсчета, переводы, платежи,\nистория операций
+
+note right of System
+  Модульный монолит
+  Java 25 + Spring Boot 4
+end note
+
+@enduml
