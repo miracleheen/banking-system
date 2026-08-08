@@ -1,0 +1,23 @@
+@startuml
+!theme plain
+title Banking System - Component Diagram (Transaction Processing)
+
+rectangle "Transaction Processing Module" {
+    [TransferController] as Controller
+    [TransferService] as Service
+    [TransactionRepository] as Repo
+    [IdempotencyService] as Idemp
+    [SagaOrchestrator] as Saga
+}
+
+database "transaction_db" as TDB
+database "account_db" as ADB
+
+Controller --> Service
+Service --> Idemp
+Service --> Saga
+Saga --> Repo
+Saga --> ADB : Обновление баланса\n(через Account Module API)
+Repo --> TDB
+
+@enduml
